@@ -37,7 +37,7 @@ permissions:
 
 jobs:
   verify-samples:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: 'integration'
     timeout-minutes: 90
     steps:

@@ -19,7 +19,7 @@ permissions:
 jobs:
   validate-01-get-started:
     name: Validate 01-get-started
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       # Required configuration for get-started samples
@@ -57,7 +57,7 @@ jobs:
 
   validate-02-agents:
     name: Validate 02-agents
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       # Foundry configuration
@@ -119,7 +119,7 @@ jobs:
 
   validate-02-agents-openai:
     name: Validate 02-agents/providers/openai
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI__APIKEY }}
@@ -160,7 +160,7 @@ jobs:
 
   validate-02-agents-azure:
     name: Validate 02-agents/providers/azure
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       AZURE_OPENAI_ENDPOINT: ${{ vars.AZUREOPENAI__ENDPOINT }}
@@ -199,7 +199,7 @@ jobs:
 
   validate-02-agents-anthropic:
     name: Validate 02-agents/providers/anthropic
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -236,7 +236,7 @@ jobs:
 
   validate-02-agents-github-copilot:
     name: Validate 02-agents/providers/github_copilot
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     defaults:
       run:
@@ -266,7 +266,7 @@ jobs:
   validate-02-agents-amazon:
     name: Validate 02-agents/providers/amazon
     if: false # Temporarily disabled - requires AWS credentials
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       BEDROCK_CHAT_MODEL: ${{ vars.BEDROCK__CHATMODELID }}
@@ -298,7 +298,7 @@ jobs:
   validate-02-agents-ollama:
     name: Validate 02-agents/providers/ollama
     if: false # Temporarily disabled - requires local Ollama server
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       OLLAMA_MODEL: ${{ vars.OLLAMA__MODEL }}
@@ -330,7 +330,7 @@ jobs:
   validate-02-agents-foundry:
     name: Validate 02-agents/providers/foundry
     if: false # Temporarily disabled - provider folder also contains the local Foundry sample
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT || vars.AZURE_AI_PROJECT_ENDPOINT }}
@@ -372,7 +372,7 @@ jobs:
   validate-02-agents-copilotstudio:
     name: Validate 02-agents/providers/copilotstudio
     if: false # Temporarily disabled - requires Copilot Studio setup
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       COPILOTSTUDIOAGENT__ENVIRONMENTID: ${{ secrets.COPILOTSTUDIOAGENT__ENVIRONMENTID }}
@@ -413,7 +413,7 @@ jobs:
 
   validate-02-agents-custom:
     name: Validate 02-agents/providers/custom
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     defaults:
       run:
@@ -442,7 +442,7 @@ jobs:
 
   validate-03-workflows:
     name: Validate 03-workflows
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT || vars.AZURE_AI_PROJECT_ENDPOINT }}
@@ -480,7 +480,7 @@ jobs:
   validate-04-hosting:
     name: Validate 04-hosting
     if: false # Temporarily disabled because of sample complexity
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT || vars.AZURE_AI_PROJECT_ENDPOINT }}
@@ -515,7 +515,7 @@ jobs:
   validate-05-end-to-end:
     name: Validate 05-end-to-end
     if: false # Temporarily disabled because of sample complexity
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT || vars.AZURE_AI_PROJECT_ENDPOINT }}
@@ -557,7 +557,7 @@ jobs:
 
   validate-autogen-migration:
     name: Validate autogen-migration
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT || vars.AZURE_AI_PROJECT_ENDPOINT }}
@@ -607,7 +607,7 @@ jobs:
 
   validate-semantic-kernel-migration:
     name: Validate semantic-kernel-migration
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT || vars.AZURE_AI_PROJECT_ENDPOINT }}
@@ -670,7 +670,7 @@ jobs:
 
   aggregate-results:
     name: Aggregate Results
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: always()
     needs:
       - validate-01-get-started

@@ -26,7 +26,7 @@ env:
 
 jobs:
   paths-filter:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       pull-requests: read
@@ -103,7 +103,7 @@ jobs:
     if: >
       github.event_name != 'pull_request' &&
       needs.paths-filter.outputs.pythonChanges == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     defaults:
       run:
@@ -144,7 +144,7 @@ jobs:
       (github.event_name != 'merge_group' ||
        needs.paths-filter.outputs.openaiChanged == 'true' ||
        needs.paths-filter.outputs.coreChanged == 'true')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       OPENAI_CHAT_COMPLETION_MODEL: ${{ vars.OPENAI__CHATMODELID }}
@@ -205,7 +205,7 @@ jobs:
       (github.event_name != 'merge_group' ||
        needs.paths-filter.outputs.azureChanged == 'true' ||
        needs.paths-filter.outputs.coreChanged == 'true')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       AZURE_OPENAI_CHAT_COMPLETION_MODEL: ${{ vars.AZUREOPENAI__CHATDEPLOYMENTNAME }}
@@ -275,7 +275,7 @@ jobs:
       (github.event_name != 'merge_group' ||
        needs.paths-filter.outputs.miscChanged == 'true' ||
        needs.paths-filter.outputs.coreChanged == 'true')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -398,7 +398,7 @@ jobs:
       (github.event_name != 'merge_group' ||
        needs.paths-filter.outputs.functionsChanged == 'true' ||
        needs.paths-filter.outputs.coreChanged == 'true')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       UV_PYTHON: "3.11"
@@ -475,7 +475,7 @@ jobs:
       (github.event_name != 'merge_group' ||
        needs.paths-filter.outputs.foundryChanged == 'true' ||
        needs.paths-filter.outputs.coreChanged == 'true')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
@@ -543,7 +543,7 @@ jobs:
       (github.event_name != 'merge_group' ||
        needs.paths-filter.outputs.foundryHostingChanged == 'true' ||
        needs.paths-filter.outputs.coreChanged == 'true')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
@@ -606,7 +606,7 @@ jobs:
       (github.event_name != 'merge_group' ||
        needs.paths-filter.outputs.cosmosChanged == 'true' ||
        needs.paths-filter.outputs.coreChanged == 'true')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     services:
       cosmosdb:
@@ -671,7 +671,7 @@ jobs:
       (github.event_name != 'merge_group' ||
        needs.paths-filter.outputs.githubCopilotChanged == 'true' ||
        needs.paths-filter.outputs.coreChanged == 'true')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     timeout-minutes: 60
     env:
@@ -731,7 +731,7 @@ jobs:
         python-tests-cosmos,
         python-tests-github-copilot,
       ]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: python
@@ -780,7 +780,7 @@ jobs:
 
   python-integration-tests-check:
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs:
       [
         python-tests-unit,

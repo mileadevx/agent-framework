@@ -35,7 +35,7 @@ concurrency:
 jobs:
   resolve-ref:
     name: Resolve ref
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       checkout-ref: ${{ steps.resolve.outputs.checkout-ref }}
       dotnet-changes: ${{ steps.detect-changes.outputs.dotnet }}

@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   paths-filter:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       pull-requests: read
@@ -357,7 +357,7 @@ jobs:
   dotnet-foundry-hosted-it:
     needs: paths-filter
     if: github.event_name != 'pull_request' && needs.paths-filter.outputs.foundryHostingChanges == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     env:
       configuration: Release
@@ -448,7 +448,7 @@ jobs:
        needs.paths-filter.outputs.coreChanged == 'true' ||
        github.event_name == 'schedule' ||
        github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
@@ -543,7 +543,7 @@ jobs:
   # This final job is required to satisfy the merge queue. It must only run (or succeed) if no tests failed
   dotnet-build-and-test-check:
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [dotnet-build, dotnet-test, dotnet-foundry-hosted-it, dotnet-test-functions]
     steps:
       - name: Get Date
@@ -592,7 +592,7 @@ jobs:
       (contains(join(needs.*.result, ','), 'success') ||
        contains(join(needs.*.result, ','), 'failure'))
     needs: [dotnet-test, dotnet-test-functions]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: python

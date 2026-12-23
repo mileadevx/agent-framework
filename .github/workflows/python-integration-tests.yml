@@ -29,7 +29,7 @@ jobs:
   # Unit tests: all non-integration tests across all packages
   python-tests-unit:
     name: Python Integration Tests - Unit
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     timeout-minutes: 60
     defaults:
@@ -56,7 +56,7 @@ jobs:
   # OpenAI integration tests
   python-tests-openai:
     name: Python Integration Tests - OpenAI
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     timeout-minutes: 60
     env:
@@ -99,7 +99,7 @@ jobs:
   # Azure OpenAI integration tests
   python-tests-azure-openai:
     name: Python Integration Tests - Azure OpenAI
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     timeout-minutes: 60
     env:
@@ -150,7 +150,7 @@ jobs:
   # Misc integration tests (Anthropic, Hyperlight, Ollama, MCP)
   python-tests-misc-integration:
     name: Python Integration Tests - Misc
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     timeout-minutes: 60
     env:
@@ -260,7 +260,7 @@ jobs:
   # Azure Functions + Durable Task integration tests
   python-tests-functions:
     name: Python Integration Tests - Functions
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     timeout-minutes: 60
     env:
@@ -324,7 +324,7 @@ jobs:
   # Foundry integration tests
   python-tests-foundry:
     name: Python Integration Tests - Foundry
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     timeout-minutes: 60
     env:
@@ -378,7 +378,7 @@ jobs:
   # Foundry Hosting integration tests
   python-tests-foundry-hosting:
     name: Python Integration Tests - Foundry Hosting
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     timeout-minutes: 60
     env:
@@ -425,7 +425,7 @@ jobs:
   # Azure Cosmos integration tests
   python-tests-cosmos:
     name: Python Integration Tests - Cosmos
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     timeout-minutes: 60
     services:
@@ -477,7 +477,7 @@ jobs:
   # GitHub Copilot integration tests
   python-tests-github-copilot:
     name: Python Integration Tests - GitHub Copilot
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: integration
     timeout-minutes: 60
     env:
@@ -531,7 +531,7 @@ jobs:
         python-tests-cosmos,
         python-tests-github-copilot,
       ]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: python
@@ -583,7 +583,7 @@ jobs:
 
   python-integration-tests-check:
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs:
       [
         python-tests-unit,
