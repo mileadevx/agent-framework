@@ -30,7 +30,7 @@ env:
 
 jobs:
   team_check:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       is_team_member: ${{ steps.check.outputs.is_team_member }}
       pr_number: ${{ steps.pr.outputs.pr_number }}
@@ -104,7 +104,7 @@ jobs:
             }
 
   review:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: team_check
     if: ${{ needs.team_check.outputs.is_team_member == 'true' }}
     timeout-minutes: 60

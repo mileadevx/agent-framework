@@ -15,7 +15,7 @@ jobs:
   python-build-assets:
     if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'python-')
     name: Python Build Assets and add to Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: "integration"
     env:
       UV_PYTHON: "3.13"

@@ -20,7 +20,7 @@ env:
 
 jobs:
   team_check:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       is_team_member: ${{ steps.check.outputs.is_team_member }}
     steps:
@@ -56,7 +56,7 @@ jobs:
             }
 
   limit_open_prs:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: team_check
     if: ${{ needs.team_check.outputs.is_team_member == 'false' }}
     steps:

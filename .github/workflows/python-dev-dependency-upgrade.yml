@@ -13,7 +13,7 @@ env:
 jobs:
   upgrade-dev-dependencies:
     name: Upgrade Dev Dependencies
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       UV_PYTHON: "3.13"
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
