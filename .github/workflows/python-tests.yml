@@ -18,7 +18,7 @@ jobs:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
         # todo: add macos-latest when problems are resolved
-        os: [ubuntu-latest, windows-latest]
+        os: [self-hosted, windows-latest]
     env:
       UV_PYTHON: ${{ matrix.python-version }}
     permissions:
