@@ -22,9 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { dotnet: "10.0", configuration: Release, os: self-hosted }
+          - { dotnet: "10.0", configuration: Release, os: ubuntu-latest }
 
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     env:
       NUGET_CERT_REVOCATION_MODE: offline
 

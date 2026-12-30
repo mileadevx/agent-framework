@@ -25,7 +25,7 @@ concurrency:
 jobs:
   ping_stale:
     name: "Ping stale issues and PRs"
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       issues: write

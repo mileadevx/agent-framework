@@ -9,7 +9,7 @@ jobs:
   add_title_prefix:
     name: "Issue/PR: add title prefix"
     continue-on-error: true
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       issues: write
       pull-requests: write

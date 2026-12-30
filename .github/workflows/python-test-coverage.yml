@@ -14,7 +14,7 @@ env:
 
 jobs:
   python-tests-coverage:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     continue-on-error: false
     defaults:
       run:

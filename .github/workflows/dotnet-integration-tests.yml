@@ -23,9 +23,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { targetFramework: "net10.0", os: "self-hosted", configuration: Release }
+          - { targetFramework: "net10.0", os: "ubuntu-latest", configuration: Release }
           - { targetFramework: "net472", os: "windows-latest", configuration: Release }
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     environment: integration
     timeout-minutes: 60
     steps:
@@ -70,7 +70,7 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Set up Durable Task and Azure Functions Integration Test Emulators
-        if: matrix.os == 'self-hosted'
+        if: matrix.os == 'ubuntu-latest'
         uses: ./.github/actions/azure-functions-integration-setup
 
       - name: Run Integration Tests
